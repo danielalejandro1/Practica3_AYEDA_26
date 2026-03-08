@@ -20,29 +20,20 @@
 void Usage(int argc, char* argv[]) {
   if (argc >= 2 && std::string(argv[1]) == "--help") {
     std::cout <<
-      "\nSimulación de la Hormiga de Langton Evolucionada (Práctica 3)\n\n"
+      "\nSimulacion de la Hormiga de Langton Evolucionada (Practica 3)\n\n"
       "Modo de empleo:\n"
       "  ./Langton ./test_files/<fichero> [tipo_cinta]\n\n"
-      "  <fichero>    Fichero de inicialización de la simulación.\n"
-      "  [tipo_cinta] Condición de frontera de la cinta (por defecto: periodic):\n"
-      "    periodic   - Frontera periódica (wrap-around)\n"
-      "    reflective - Frontera reflectora (rebote de orientación)\n"
-      "    sliding    - Frontera deslizante (cinta de tamaño dinámico)\n\n"
-      "Formato del fichero:\n"
-      "  Línea 1: filas columnas num_colores\n"
-      "  Línea 2: TIPO x y orient [; TIPO x y orient ...]\n"
-      "           Tipos: H-DI, H-DDII, H-IDID, C-DI, C-DDII, C-IDID\n"
-      "           Orient: ^ v < >\n"
-      "  Línea 3+: fila columna color  (celdas no blancas)\n\n"
-      "Ejemplo:\n"
-      "  ./Langton sim.txt periodic\n"
-      "  ./Langton sim.txt reflective\n";
+      "  <fichero>    Fichero de inicializacion de la simulación.\n"
+      "  [tipo_cinta] Condicion de frontera de la cinta (por defecto: periodic):\n"
+      "    periodic   - Frontera periodica (wrap-around)\n"
+      "    reflective - Frontera reflectora (rebote de orientacion)\n"
+      "    sliding    - Frontera deslizante (cinta de tamaño dinamico)\n\n";
     exit(EXIT_SUCCESS);
   }
 
   if (argc < 2 || argc > 3) {
     std::cout << "Modo de empleo: ./Langton ./test_files/<fichero> [periodic|reflective|sliding]\n"
-              << "Pruebe './Langton --help' para más información.\n";
+              << "Pruebe './Langton --help' para mas informacion.\n";
     exit(EXIT_FAILURE);
   }
 }
