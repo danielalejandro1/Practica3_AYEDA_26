@@ -34,6 +34,7 @@ class Simulator {
   Tape* tape_;
   std::vector<Ant*> ants_;
   int counter_;
+  int total_life_stolen_;
 
   void Update();
   void SaveState();

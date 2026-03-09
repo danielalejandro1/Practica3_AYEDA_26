@@ -107,7 +107,7 @@ Ant* Simulator::CreateAnt(const std::string& type) {
  *
  * @param file Nombre del fichero para hacer la simulacion
  */
-Simulator::Simulator(const std::string& file, const std::string& tape_type) : tape_(nullptr), counter_(0) {
+Simulator::Simulator(const std::string& file, const std::string& tape_type) : tape_(nullptr), counter_(0), total_life_stolen_(0) {
   std::ifstream input_file(file);
   if (!input_file.is_open()) {
     throw FileOpenException(file);
@@ -209,6 +209,8 @@ void Simulator::PrintState() const {
               << ant->GetLifeTime() << "   ";
   }
   std::cout << '\n';
+  std::cout << "vida total robada: " << total_life_stolen_ << '\n'; 
+
 }
 
 /**
@@ -244,17 +246,25 @@ void Simulator::ApplyInteractions() {
       AntCarnivore* other_carn = dynamic_cast<AntCarnivore*>(ants_[j]);
 
       if (!other_carn) {  // Carnivora se come totalmente a la herbivora
+        int stolen = ants_[j]->GetLifeTime(); 
         predator->ConsumeAnt(*ants_[j], true);
+        total_life_stolen_ += stolen;
       } 
       else if (i < j) { 
         if (predator->GetVoracity() > other_carn->GetVoracity()) {  // La mas voraz se come totalmente a la menos voraz
+          int stolen = ants_[j]->GetLifeTime(); 
           predator->ConsumeAnt(*other_carn, true);
+          total_life_stolen_ += stolen;
         } 
         else if (other_carn->GetVoracity() > predator->GetVoracity()) {
+          int stolen = predator->GetLifeTime();
           other_carn->ConsumeAnt(*predator, true);
+          total_life_stolen_ += stolen;
         } 
         else { // Misma voracidad: se comen parcialmente entre si
+          int stolen = std::max(1, (other_carn->GetLifeTime() * predator->GetVoracity()) / 100);
           predator->ConsumeAnt(*other_carn, false);
+          total_life_stolen_ += stolen;
         }
       }
     }
